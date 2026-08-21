@@ -55,7 +55,7 @@ export const AuthProvider = ({ children }) => {
   });
 
   // Sliding sidebar state (persisted)
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(() => {
     return localStorage.getItem('mindgrid_sidebar_collapsed') === 'true';
   });

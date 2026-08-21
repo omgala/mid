@@ -19,7 +19,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useWellness } from '../../context/WellnessContext';
 
 export const Navbar = () => {
-  const { user, logout, isAdmin, isStudent, toggleSidebar } = useAuth();
+  const { user, logout, isAdmin, isStudent, isSidebarOpen, setIsSidebarOpen } = useAuth();
   const { streak, isTodayLogged, openCrisisModal } = useWellness();
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const navigate = useNavigate();
@@ -31,7 +31,7 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <header className="sticky top-0 z-[1100] bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Left: Brand & Sidebar Sliding Toggle */}
@@ -40,9 +40,10 @@ export const Navbar = () => {
             {isStudent && (
               <button
                 type="button"
-                onClick={toggleSidebar}
+                onClick={() => setIsSidebarOpen(prev => !prev)}
                 className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
                 title="Toggle Sidebar"
+                aria-label="Toggle navigation"
               >
                 <Menu className="w-5 h-5" />
               </button>
