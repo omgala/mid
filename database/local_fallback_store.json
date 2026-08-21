@@ -1,0 +1,201 @@
+{
+  "users": [
+    {
+      "id": "usr-g977ozu41",
+      "email": "admin@university.edu",
+      "password_hash": "$2b$12$QbWYhkbKQAL.Kad9xJ2p4u9YiJKsemCECvXYKXtYv/iouNndlqwHy",
+      "role": "ADMIN",
+      "is_active": true,
+      "created_at": "2026-08-21T13:10:09.098Z"
+    },
+    {
+      "id": "usr-tu57svem2",
+      "email": "maya.lin@university.edu",
+      "password_hash": "$2b$12$F868hnp7wKnebCUHiU7BBO9FmJ1BQ/mjDn5dg7Y93kwcvDBXHVi7G",
+      "role": "STUDENT",
+      "is_active": true,
+      "created_at": "2026-08-21T13:10:09.112Z"
+    },
+    {
+      "id": "usr-dq9z7pknd",
+      "email": "student_1787317835450@university.edu",
+      "password_hash": "$2b$12$DacH8oYnUS7P3IUpVQgANuokC48Wr7krc.9OdZzNckGzp0uq9Vol6",
+      "role": "STUDENT",
+      "is_active": true,
+      "created_at": "2026-08-21T13:10:35.701Z"
+    },
+    {
+      "id": "usr-7wrdvlx53",
+      "email": "omgala207@gmail.com",
+      "password_hash": "$2b$12$zasAPTkdzMlXMLMGRkBQ4OQpCgexn/EtvAvv0ygQ/fKdzN80rloLK",
+      "role": "STUDENT",
+      "is_active": true,
+      "created_at": "2026-08-21T13:15:26.191Z"
+    },
+    {
+      "id": "usr-f8dvmm3qs",
+      "email": "student_1787319423057@university.edu",
+      "password_hash": "$2b$12$RVSASg0J9yzwy9t24m4w6.G7UeqL1Eu.dq3eceGGBUVccFBeu0xCi",
+      "role": "STUDENT",
+      "is_active": true,
+      "created_at": "2026-08-21T13:37:03.313Z"
+    },
+    {
+      "id": "usr-mlo1spiux",
+      "email": "student_1787319467402@university.edu",
+      "password_hash": "$2b$12$ZYXt8qQDpNkM.tQt.sA0pOtZPSXKYMqoacIKI1SH4HUfZDJfr6RX2",
+      "role": "STUDENT",
+      "is_active": true,
+      "created_at": "2026-08-21T13:37:47.641Z"
+    }
+  ],
+  "student_profiles": [
+    {
+      "user_id": "usr-tu57svem2",
+      "student_id": "U-2024-8849",
+      "department": "Cognitive Science & Design",
+      "year_of_study": 3,
+      "anonymous_id": "MG-8849B2",
+      "avatar_seed": "mindgrid-anonymous",
+      "avatar_style": "bottts",
+      "avatar_bg_color": "#0d9488",
+      "daily_reminder": "08:30 PM",
+      "share_anonymized_data": true,
+      "emergency_contact_json": null
+    },
+    {
+      "user_id": "usr-dq9z7pknd",
+      "student_id": "MG-4C14BD02",
+      "department": "Computer Science & Psychology",
+      "year_of_study": 2,
+      "anonymous_id": "MG-4C14BD02",
+      "avatar_seed": "Cosmic-Snoo-4029",
+      "avatar_style": "bottts",
+      "avatar_bg_color": "#0284c7",
+      "daily_reminder": "08:30 PM",
+      "share_anonymized_data": true,
+      "emergency_contact_json": null
+    },
+    {
+      "user_id": "usr-7wrdvlx53",
+      "student_id": "MG-29D6FE50",
+      "department": "Cognitive Science & Design",
+      "year_of_study": 4,
+      "anonymous_id": "MG-29D6FE50",
+      "avatar_seed": "Cosmic-Cloud-2968",
+      "avatar_style": "fun-emoji",
+      "avatar_bg_color": "#16a34a",
+      "daily_reminder": "08:30 PM",
+      "share_anonymized_data": false,
+      "emergency_contact_json": null
+    },
+    {
+      "user_id": "usr-f8dvmm3qs",
+      "student_id": "MG-1DF175DA",
+      "department": "Computer Science & Psychology",
+      "year_of_study": 2,
+      "anonymous_id": "MG-1DF175DA",
+      "avatar_seed": "Cosmic-Snoo-4029",
+      "avatar_style": "bottts",
+      "avatar_bg_color": "#0284c7",
+      "daily_reminder": "08:30 PM",
+      "share_anonymized_data": true,
+      "emergency_contact_json": null
+    },
+    {
+      "user_id": "usr-mlo1spiux",
+      "student_id": "MG-D3C8DC2C",
+      "department": "Computer Science & Psychology",
+      "year_of_study": 2,
+      "anonymous_id": "MG-D3C8DC2C",
+      "avatar_seed": "Cosmic-Snoo-4029",
+      "avatar_style": "bottts",
+      "avatar_bg_color": "#0284c7",
+      "daily_reminder": "08:30 PM",
+      "share_anonymized_data": true,
+      "emergency_contact_json": null
+    }
+  ],
+  "student_identities": [
+    {
+      "full_name": "Maya Lin",
+      "email": "maya.lin@university.edu"
+    },
+    {
+      "user_id": "usr-tu57svem2",
+      "full_name": "Maya Lin",
+      "email": "maya.lin@university.edu"
+    },
+    {
+      "user_id": "usr-dq9z7pknd",
+      "full_name": "Alex River",
+      "email": "student_1787317835450@university.edu"
+    },
+    {
+      "user_id": "usr-7wrdvlx53",
+      "full_name": "Bully",
+      "email": "omgala207@gmail.com"
+    },
+    {
+      "user_id": "usr-f8dvmm3qs",
+      "full_name": "Alex River",
+      "email": "student_1787319423057@university.edu"
+    },
+    {
+      "user_id": "usr-mlo1spiux",
+      "full_name": "Alex River",
+      "email": "student_1787319467402@university.edu"
+    },
+    {
+      "full_name": "Maya Lin",
+      "email": "maya.lin@university.edu"
+    },
+    {
+      "full_name": "Maya Lin",
+      "email": "maya.lin@university.edu"
+    }
+  ],
+  "password_reset_tokens": [
+    {
+      "id": "tok-bg5nisx2",
+      "user_id": "usr-dq9z7pknd",
+      "token_hash": "cd6a02133fc33c49905f4b40a484c2c2ef16d78b62c7756071c775cb4a6f25a8",
+      "reset_code": "540938",
+      "expires_at": "2026-08-21T14:10:35.765Z",
+      "used": true,
+      "created_at": "2026-08-21T13:10:35.765Z"
+    },
+    {
+      "id": "tok-gpm6q3cc",
+      "user_id": "usr-7wrdvlx53",
+      "token_hash": "daea2870f291b2bedf0766139baad2faf96bd9e43f23504fdd83ddb5437de2ce",
+      "reset_code": "939594",
+      "expires_at": "2026-08-21T14:22:30.195Z",
+      "used": true,
+      "created_at": "2026-08-21T13:22:30.195Z"
+    },
+    {
+      "id": "tok-a9fely17",
+      "user_id": "usr-f8dvmm3qs",
+      "token_hash": "6672969bb4d6a6e725539e0a535a6b76d463137d29d87a6e21e8c526b1973ebe",
+      "reset_code": "256895",
+      "expires_at": "2026-08-21T14:37:03.398Z",
+      "used": true,
+      "created_at": "2026-08-21T13:37:03.399Z"
+    },
+    {
+      "id": "tok-til9ik1h",
+      "user_id": "usr-mlo1spiux",
+      "token_hash": "276ce47dff6373da5d788dc3f15c3a178e9725a6d2bd34d73e0852c0a731d28a",
+      "reset_code": "138126",
+      "expires_at": "2026-08-21T14:37:47.681Z",
+      "used": true,
+      "created_at": "2026-08-21T13:37:47.681Z"
+    }
+  ],
+  "mood_entries": [],
+  "assessments": [],
+  "assessment_responses": [],
+  "appointments": [],
+  "journal_entries": []
+}
