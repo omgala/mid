@@ -15,11 +15,11 @@ export const AdminLayout = () => {
           <div className="flex items-center gap-2 text-calm-300">
             <ShieldCheck className="w-4 h-4 text-calm-400 flex-shrink-0" />
             <span className="font-medium">
-              FERPA & HIPAA Compliant Institutional Portal • All metrics are anonymized and aggregated ($k \ge 10$)
+              Individual student identifiable records are strictly excluded from admin queries
             </span>
           </div>
           <div className="text-[11px] text-slate-400">
-            Individual student identifiable records are strictly excluded from admin queries
+            
           </div>
         </div>
       </div>

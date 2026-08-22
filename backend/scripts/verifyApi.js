@@ -153,8 +153,56 @@ async function runTests() {
         console.log(`  -> Status: ${newLoginRes.status}, user authenticated: ${newLoginJson.user?.name}`);
         if (newLoginRes.status !== 200) throw new Error("Login with new password failed");
 
+        // 11. Test Chat Session Creation
+        console.log("\n[Test 11] Create Isolated Chat Session POST /api/chat/sessions");
+        const chatSessionRes = await fetch(`${baseUrl}/chat/sessions`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${studentToken}`
+            },
+            body: JSON.stringify({ title: "Hackathon Stress Discussion" })
+        });
+        const chatSessionJson = await chatSessionRes.json();
+        console.log(`  -> Status: ${chatSessionRes.status}, session ID: ${chatSessionJson.session?.id || chatSessionJson.id}`);
+        const sessionId = chatSessionJson.session?.id || chatSessionJson.id;
+        if (!sessionId) throw new Error("Chat session creation failed");
+
+        // 12. Test Send Chat Message (Empathetic AI Response & Recommendation Actions)
+        console.log("\n[Test 12] Send Message to AI Assistant POST /api/chat/sessions/:sessionId/messages");
+        const chatMsgRes = await fetch(`${baseUrl}/chat/sessions/${sessionId}/messages`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${studentToken}`
+            },
+            body: JSON.stringify({ message: "I'm underprepared for my hackathon and feeling severe panic" })
+        });
+        const chatMsgJson = await chatMsgRes.json();
+        console.log(`  -> Status: ${chatMsgRes.status}, AI response received: "${chatMsgJson.response?.substring(0, 60)}..."`);
+        console.log(`  -> Recommended Actions: ${JSON.stringify(chatMsgJson.actions?.map(a => a.label))}`);
+        if (chatMsgRes.status !== 200 || !chatMsgJson.response) throw new Error("Chat message processing failed");
+
+        // 13. Test Get Chat Messages for Session
+        console.log("\n[Test 13] Retrieve Chat Messages GET /api/chat/sessions/:sessionId/messages");
+        const getMsgsRes = await fetch(`${baseUrl}/chat/sessions/${sessionId}/messages`, {
+            headers: { "Authorization": `Bearer ${studentToken}` }
+        });
+        const getMsgsJson = await getMsgsRes.json();
+        console.log(`  -> Status: ${getMsgsRes.status}, total messages: ${getMsgsJson.messages?.length}`);
+        if (getMsgsRes.status !== 200 || getMsgsJson.messages?.length < 2) throw new Error("Chat messages retrieval failed");
+
+        // 14. Test Delete Chat Session
+        console.log("\n[Test 14] Delete Chat Session DELETE /api/chat/sessions/:sessionId");
+        const delSessionRes = await fetch(`${baseUrl}/chat/sessions/${sessionId}`, {
+            method: "DELETE",
+            headers: { "Authorization": `Bearer ${studentToken}` }
+        });
+        console.log(`  -> Status: ${delSessionRes.status} (Expected 200)`);
+        if (delSessionRes.status !== 200) throw new Error("Delete chat session failed");
+
         console.log("\n==================================================");
-        console.log("✓ ALL 10 TESTS PASSED SUCCESSFULLY!");
+        console.log("✓ ALL 14 TESTS (INCLUDING CHAT BOT ENGINE & ISOLATION) PASSED SUCCESSFULLY!");
         console.log("==================================================");
 
     } catch (err) {

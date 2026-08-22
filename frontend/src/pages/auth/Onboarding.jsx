@@ -34,7 +34,7 @@ export const Onboarding = () => {
     email: '',
     password: '',
     studentId: '',
-    major: 'Cognitive Science & Design',
+    major: '',
     year: 'Junior (3rd Year)',
     campus: 'Main North Campus',
     // Reddit avatar states
@@ -140,7 +140,7 @@ export const Onboarding = () => {
               <div className="bg-teal-50/80 p-4 rounded-2xl border border-teal-100 flex items-center gap-3">
                 <GraduationCap className="w-5 h-5 text-teal-700 flex-shrink-0" />
                 <p className="text-xs text-teal-900 leading-relaxed">
-                  Your identity is protected. Customize your Reddit-style persona below so you can participate anonymously.
+                  Your identity is protected. Customize your  persona below so you can participate anonymously.
                 </p>
               </div>
 
@@ -154,7 +154,7 @@ export const Onboarding = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <Input
-                  label="Preferred / Real Name (Confidential)"
+                  label="Preferred / Real Name "
                   value={formData.name}
                   onChange={(e) => updateField('name', e.target.value)}
                   placeholder="e.g. Maya Lin"
@@ -172,7 +172,7 @@ export const Onboarding = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Input
-                  label="Password (for multi-device login)"
+                  label="Password "
                   type="password"
                   value={formData.password}
                   onChange={(e) => updateField('password', e.target.value)}
@@ -252,7 +252,7 @@ export const Onboarding = () => {
                   <div className="text-xs">
                     <span className="font-bold text-slate-800 block">Contribute to Aggregated Campus Insights (Optional)</span>
                     <span className="text-slate-500 leading-relaxed">
-                      Allow anonymized, grouped statistics ($k \ge 10$) to help the university allocate counseling resources effectively.
+                      Allow anonymized, grouped statistics  to help the university allocate counseling resources effectively.
                     </span>
                   </div>
                 </label>

@@ -96,7 +96,7 @@ export const AvatarBuilder = ({
         <div className="flex-1 text-center sm:text-left space-y-2">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-[11px] font-bold border border-teal-200">
             <Shield className="w-3 h-3 text-teal-600" />
-            <span>Reddit-Style Anonymous Persona</span>
+            <span>Anonymous Persona</span>
           </div>
           <h4 className="text-sm font-bold text-slate-800">
             Keep your real face 100% private

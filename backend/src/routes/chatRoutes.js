@@ -9,7 +9,8 @@ const {
     createChatSession,
     getChatSessions,
     getChatMessages,
-    sendChatMessage
+    sendChatMessage,
+    deleteChatSession
 } = require("../controllers/chatController");
 
 
@@ -43,6 +44,12 @@ router.get(
 router.post(
     "/sessions/:sessionId/messages",
     sendChatMessage
+);
+
+
+router.delete(
+    "/sessions/:sessionId",
+    deleteChatSession
 );
 
 

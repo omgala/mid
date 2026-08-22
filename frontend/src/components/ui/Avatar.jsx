@@ -36,7 +36,7 @@ export const Avatar = ({
       />
       {showAnonymousBadge && (
         <span
-          title="Anonymous Reddit-Style Persona"
+          title="Anonymous Persona"
           className="absolute -bottom-1 -right-1 bg-slate-900 text-[9px] font-extrabold text-teal-300 px-1.5 py-0.2 rounded-full border border-teal-500/40 shadow-xs"
         >
           ANON

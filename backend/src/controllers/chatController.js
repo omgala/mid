@@ -2,6 +2,7 @@ const {
     createSession,
     getUserSessions,
     getSessionMessages,
+    deleteSession,
     sendMessage
 } = require("../services/chatService");
 
@@ -21,7 +22,8 @@ async function createChatSession(req, res) {
 
         res.status(201).json({
             success: true,
-            session
+            session,
+            id: session.id
         });
 
     } catch (error) {
@@ -160,9 +162,39 @@ async function sendChatMessage(req, res) {
 }
 
 
+async function deleteChatSession(req, res) {
+    try {
+        const result = await deleteSession(
+            req.user.userId,
+            req.params.sessionId
+        );
+
+        res.json({
+            success: true,
+            message: "Chat session deleted successfully",
+            ...result
+        });
+    } catch (error) {
+        if (error.message === "SESSION_NOT_FOUND") {
+            return res.status(404).json({
+                success: false,
+                message: "Chat session not found"
+            });
+        }
+
+        console.error("Delete chat session error:", error);
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete chat session"
+        });
+    }
+}
+
+
 module.exports = {
     createChatSession,
     getChatSessions,
     getChatMessages,
-    sendChatMessage
+    sendChatMessage,
+    deleteChatSession
 };

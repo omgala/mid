@@ -42,13 +42,13 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(() => localStorage.getItem('mindgrid_token') || null);
 
   const [user, setUser] = useState(() => {
-    try {
-      const savedUser = localStorage.getItem('mindgrid_user');
-      return savedUser ? JSON.parse(savedUser) : DEFAULT_DEMO_STUDENT;
-    } catch (e) {
-      return DEFAULT_DEMO_STUDENT;
-    }
-  });
+  try {
+    const savedUser = localStorage.getItem('mindgrid_user');
+    return savedUser ? JSON.parse(savedUser) : null;
+  } catch (e) {
+    return null;
+  }
+});
 
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
     return !!localStorage.getItem('mindgrid_auth');
@@ -70,16 +70,15 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Helper to clear user-specific cached states so no previous user data is leaked
-  const purgePreviousUserCache = () => {
-    const keysToRemove = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key && (key.startsWith('mindgrid_mood_') || key.startsWith('mindgrid_apt_') || key.startsWith('mindgrid_assess_') || key.startsWith('mindgrid_chat_'))) {
-        keysToRemove.push(key);
-      }
-    }
-    keysToRemove.forEach(k => localStorage.removeItem(k));
-  };
+ const purgePreviousUserCache = () => {
+  // Do NOT delete account-specific data here.
+  // User data must remain available when that account logs back in.
+  //
+  // Authentication switching is handled by changing:
+  // mindgrid_user
+  // mindgrid_token
+  // mindgrid_auth
+};
 
   useEffect(() => {
     if (user && isAuthenticated) {

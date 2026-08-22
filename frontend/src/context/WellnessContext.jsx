@@ -137,11 +137,11 @@ export const WellnessProvider = ({ children }) => {
   const past7DaysLogs = moodLogs.slice(-7);
   const avgMood7Days = past7DaysLogs.length > 0
     ? (past7DaysLogs.reduce((acc, curr) => acc + curr.moodScore, 0) / past7DaysLogs.length).toFixed(1)
-    : '3.8';
+    : '0';
   
   const avgSleep7Days = past7DaysLogs.length > 0
     ? (past7DaysLogs.reduce((acc, curr) => acc + curr.sleepHours, 0) / past7DaysLogs.length).toFixed(1)
-    : '7.2';
+    : '0';
 
   const upcomingAppointment = appointments.find(a => a.status === 'Upcoming');
 
